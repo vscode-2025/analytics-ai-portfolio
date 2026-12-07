@@ -1,0 +1,148 @@
+[
+  {
+    "id": "phase-01",
+    "phase": "Phase 01",
+    "title": "Statistical and Quantitative Foundations",
+    "dateRange": null,
+    "summary": "Developed foundations in statistics, mathematical modelling, regression analysis, economics, and quantitative problem-solving.",
+    "problems": [
+      "Translate ambiguous questions into measurable analytical problems",
+      "Reason about uncertainty and relationships in data"
+    ],
+    "methods": [
+      "Statistical reasoning",
+      "Regression analysis",
+      "Mathematical modelling",
+      "Quantitative problem decomposition"
+    ],
+    "deliverables": ["Analytical models and structured quantitative assessments"],
+    "technologies": ["Statistical methods", "Regression", "Mathematical modelling"],
+    "relatedProjects": [],
+    "evidence": []
+  },
+  {
+    "id": "phase-02",
+    "phase": "Phase 02",
+    "title": "Enterprise Data Engineering",
+    "dateRange": null,
+    "summary": "Worked with enterprise data pipelines, automated reporting, SQL, SAS, ETL workflows, data transformation, and validation.",
+    "problems": [
+      "Prepare reliable data for recurring analysis",
+      "Reduce manual reporting steps",
+      "Validate transformations across workflow stages"
+    ],
+    "methods": ["ETL design", "SQL querying", "Data validation", "Reporting automation"],
+    "deliverables": [
+      "Data pipelines",
+      "Validated transformations",
+      "Automated reporting workflows"
+    ],
+    "technologies": ["SQL", "SAS", "ETL", "Data validation"],
+    "relatedProjects": ["inventory-risk", "queue-mining"],
+    "evidence": []
+  },
+  {
+    "id": "phase-03",
+    "phase": "Phase 03",
+    "title": "Production Analytics and System Integration",
+    "dateRange": null,
+    "summary": "Expanded into production data systems, financial analytics, reconciliation, root-cause analysis, reporting automation, and cross-system integration.",
+    "problems": [
+      "Reconcile outputs across systems",
+      "Investigate data quality exceptions",
+      "Connect operational reporting workflows"
+    ],
+    "methods": [
+      "Root-cause analysis",
+      "Reconciliation",
+      "System integration",
+      "Production reporting"
+    ],
+    "deliverables": [
+      "Reconciliation workflows",
+      "Exception analysis",
+      "Integrated reporting outputs"
+    ],
+    "technologies": ["SQL", "Data pipelines", "Reporting systems"],
+    "relatedProjects": ["queue-mining"],
+    "evidence": []
+  },
+  {
+    "id": "phase-04",
+    "phase": "Phase 04",
+    "title": "Machine Learning and Decision Science",
+    "dateRange": null,
+    "summary": "Developed expertise in predictive modelling, time-series forecasting, classification, explainable AI, optimization, and operational analytics.",
+    "problems": [
+      "Estimate future conditions",
+      "Classify operational outcomes",
+      "Make analytical outputs interpretable for decisions"
+    ],
+    "methods": [
+      "Predictive modelling",
+      "Time-series forecasting",
+      "Classification",
+      "Explainability",
+      "Optimization"
+    ],
+    "deliverables": ["Forecasting workflows", "Decision models", "Explainable analytical outputs"],
+    "technologies": ["Python", "scikit-learn", "Time-series methods", "Optimization"],
+    "relatedProjects": ["inventory-risk", "transit-safety"],
+    "evidence": []
+  },
+  {
+    "id": "phase-05",
+    "phase": "Phase 05",
+    "title": "Applied AI and Analytics Product Development",
+    "dateRange": null,
+    "summary": "Built interactive analytics applications, conversational AI systems, forecasting dashboards, and decision-support tools.",
+    "problems": [
+      "Turn analytical methods into usable interfaces",
+      "Support multi-step analytical and conversational workflows",
+      "Communicate model limitations"
+    ],
+    "methods": [
+      "Interactive application development",
+      "RAG architecture",
+      "Conversational workflows",
+      "Dashboard design"
+    ],
+    "deliverables": [
+      "Streamlit applications",
+      "Interactive maps",
+      "Conversational support prototype",
+      "Decision-support interfaces"
+    ],
+    "technologies": ["Streamlit", "Python", "ChromaDB", "Folium", "Altair"],
+    "relatedProjects": ["inventory-risk", "queue-mining", "transit-safety", "delivery-agent"],
+    "evidence": [
+      "Verified implementation evidence is available for transit analytics and the delivery agent; public links are withheld pending privacy remediation."
+    ]
+  },
+  {
+    "id": "phase-06",
+    "phase": "Phase 06",
+    "title": "Current Technical Focus",
+    "dateRange": null,
+    "summary": "Integrating engineering, machine learning, AI agents, and business decision-making into reproducible end-to-end solutions.",
+    "problems": [
+      "Make prototypes reproducible",
+      "Connect model outputs to decision workflows",
+      "Build privacy-aware technical demonstrations"
+    ],
+    "methods": [
+      "End-to-end solution design",
+      "Testing",
+      "Privacy review",
+      "Structured technical documentation"
+    ],
+    "deliverables": [
+      "Reproducible portfolio applications",
+      "Evidence-based capability mapping",
+      "Auditable development records"
+    ],
+    "technologies": ["Python", "React", "Testing", "Data and AI systems"],
+    "relatedProjects": ["transit-safety", "delivery-agent"],
+    "evidence": ["Current portfolio registry and privacy audit."]
+  }
+]

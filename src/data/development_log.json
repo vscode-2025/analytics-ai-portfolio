@@ -1,0 +1,52 @@
+[
+  {
+    "id": "transit-v02",
+    "release": "v0.2 repository state",
+    "projectId": "transit-safety",
+    "category": "Analytics application",
+    "status": "Review required",
+    "problem": "Create a reproducible geospatial exploration workflow using synthetic data and transparent analytical caveats.",
+    "changes": [
+      "Added synthetic demonstration data",
+      "Separated analytical functions from the Streamlit interface",
+      "Added validation, temporal views, event-day comparison, and test files"
+    ],
+    "decisions": [
+      "Use Haversine distance and BallTree for nearest-stop matching",
+      "Present scores as relative descriptive indicators",
+      "Require explicit coverage confirmation before event-day comparison"
+    ],
+    "validation": "Automated test files cover analytical functions and Streamlit behavior. Test results were not independently rerun during this portfolio audit.",
+    "limitations": [
+      "Repository README contains unresolved merge markers",
+      "Commit and documentation metadata expose personal identity",
+      "Collaborative publication permissions require confirmation"
+    ],
+    "next": "Sanitize identity metadata, resolve documentation conflicts, confirm permissions, and execute the test suite in a clean environment."
+  },
+  {
+    "id": "agent-v01",
+    "release": "v0.1 repository state",
+    "projectId": "delivery-agent",
+    "category": "AI application",
+    "status": "Publication blocked",
+    "problem": "Demonstrate conversational support workflows with both reproducible offline behavior and an optional retrieval-backed architecture.",
+    "changes": [
+      "Added deterministic offline conversation handling",
+      "Retained optional retrieval and tool-oriented architecture",
+      "Added guardrails, local persistence modules, evaluation utilities, and test files"
+    ],
+    "decisions": [
+      "Keep offline mode API-free",
+      "Scope simulated actions to local data",
+      "Separate deterministic demonstrations from API-backed capability claims"
+    ],
+    "validation": "Security, offline workflow, and UI test files are present. Test results were not independently rerun during this portfolio audit.",
+    "limitations": [
+      "Sample data contains person-like identity and address fields",
+      "Commit and project documentation expose identities",
+      "Third-party content and collaborative permissions require review"
+    ],
+    "next": "Replace sample records, remove identity metadata, confirm content rights, and rerun security and interface tests."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "identity": "Analytics & AI Portfolio",
+  "descriptor": "Engineering portfolio",
+  "hero": {
+    "title": "Turning Complex Data into Intelligent Decisions",
+    "subtitle": "Building scalable data pipelines, predictive analytics solutions, and AI-powered decision-support applications."
+  },
+  "domains": [
+    "Data Engineering",
+    "Applied Machine Learning",
+    "Business Intelligence",
+    "Operations Analytics",
+    "Generative AI",
+    "Product Development"
+  ],
+  "privacyNotice": "This portfolio intentionally excludes personal identity, employer, education, and contact details. Repository links remain withheld until their public metadata and contents pass privacy review."
+}

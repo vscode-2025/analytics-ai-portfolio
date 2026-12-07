@@ -1,0 +1,387 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "DM Sans", sans-serif;
+  }
+
+  button,
+  a,
+  select {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #1b4d3e;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #b9d4ca;
+    color: #12271f;
+  }
+}
+
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: 4rem 1.25rem 6rem;
+  }
+
+  .eyebrow,
+  .data-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    color: #1b4d3e;
+  }
+
+  .dark .eyebrow {
+    color: #9cc9b9;
+  }
+
+  .data-label {
+    color: rgb(23 25 23 / 0.42);
+  }
+
+  .dark .data-label {
+    color: rgb(255 255 255 / 0.42);
+  }
+
+  .primary-button,
+  .secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid #1b4d3e;
+    border-radius: 0.25rem;
+    padding: 0.72rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition:
+      background 160ms,
+      color 160ms,
+      transform 160ms;
+  }
+
+  .primary-button {
+    background: #1b4d3e;
+    color: white;
+  }
+
+  .primary-button:hover {
+    background: #143d31;
+    transform: translateY(-1px);
+  }
+
+  .secondary-button {
+    border-color: rgb(0 0 0 / 0.14);
+    background: transparent;
+  }
+
+  .secondary-button:hover {
+    background: rgb(0 0 0 / 0.04);
+  }
+
+  .dark .secondary-button {
+    border-color: rgb(255 255 255 / 0.15);
+  }
+
+  .dark .secondary-button:hover {
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  .tag {
+    border: 1px solid rgb(0 0 0 / 0.09);
+    border-radius: 999px;
+    padding: 0.25rem 0.55rem;
+    background: rgb(0 0 0 / 0.025);
+    color: rgb(23 25 23 / 0.58);
+    font-size: 0.65rem;
+  }
+
+  .dark .tag {
+    border-color: rgb(255 255 255 / 0.1);
+    background: rgb(255 255 255 / 0.04);
+    color: rgb(255 255 255 / 0.6);
+  }
+
+  .status-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+  }
+
+  .status-verified {
+    background: #2e765f;
+    box-shadow: 0 0 0 4px rgb(46 118 95 / 0.12);
+  }
+
+  .status-pending {
+    background: #b2843d;
+    box-shadow: 0 0 0 4px rgb(178 132 61 / 0.12);
+  }
+
+  .timeline-row {
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+    border-top: 1px solid rgb(0 0 0 / 0.1);
+  }
+
+  .dark .timeline-row {
+    border-color: rgb(255 255 255 / 0.1);
+  }
+
+  .timeline-marker {
+    position: relative;
+    width: 2.25rem;
+    flex-shrink: 0;
+  }
+
+  .timeline-marker::before {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgb(0 0 0 / 0.1);
+    content: "";
+  }
+
+  .dark .timeline-marker::before {
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .timeline-marker span {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-top: 1.6rem;
+    place-items: center;
+    border: 1px solid rgb(0 0 0 / 0.12);
+    border-radius: 999px;
+    background: #f6f6f3;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.58rem;
+  }
+
+  .dark .timeline-marker span {
+    border-color: rgb(255 255 255 / 0.14);
+    background: #101210;
+  }
+
+  .empty-copy {
+    color: rgb(23 25 23 / 0.38);
+    font-size: 0.7rem;
+    font-style: italic;
+  }
+
+  .dark .empty-copy {
+    color: rgb(255 255 255 / 0.38);
+  }
+
+  .filter-button {
+    flex-shrink: 0;
+    border: 1px solid rgb(0 0 0 / 0.11);
+    border-radius: 999px;
+    padding: 0.5rem 0.75rem;
+    color: rgb(23 25 23 / 0.55);
+    font-size: 0.68rem;
+    font-weight: 500;
+    transition: all 150ms;
+  }
+
+  .dark .filter-button {
+    border-color: rgb(255 255 255 / 0.12);
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  .filter-button:hover,
+  .filter-active {
+    border-color: #1b4d3e;
+    background: #1b4d3e;
+    color: white;
+  }
+
+  .search-field {
+    display: flex;
+    min-width: 15rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid rgb(0 0 0 / 0.2);
+    padding: 0.5rem 0;
+    color: rgb(23 25 23 / 0.4);
+  }
+
+  .dark .search-field {
+    border-color: rgb(255 255 255 / 0.2);
+    color: rgb(255 255 255 / 0.4);
+  }
+
+  .search-field input {
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    font-size: 0.75rem;
+    outline: none;
+  }
+
+  .verification-label,
+  .capability-status {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .verification-ok,
+  .status-implemented {
+    background: #e4f0eb;
+    color: #1b5b46;
+  }
+
+  .verification-pending,
+  .status-evidence-pending {
+    background: #f4edda;
+    color: #74531f;
+  }
+
+  .status-exploring {
+    background: #e8ebf0;
+    color: #4d5665;
+  }
+
+  .dark .verification-ok,
+  .dark .status-implemented {
+    background: #173126;
+    color: #9cc9b9;
+  }
+
+  .dark .verification-pending,
+  .dark .status-evidence-pending {
+    background: #2a2315;
+    color: #d8b77c;
+  }
+
+  .dark .status-exploring {
+    background: #272b32;
+    color: #b9c0cc;
+  }
+
+  .empty-state {
+    border: 1px dashed rgb(0 0 0 / 0.15);
+    padding: 4rem 1rem;
+    text-align: center;
+    color: rgb(23 25 23 / 0.4);
+    font-size: 0.8rem;
+  }
+
+  .dark .empty-state {
+    border-color: rgb(255 255 255 / 0.15);
+    color: rgb(255 255 255 / 0.4);
+  }
+
+  .capability-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.75rem;
+  }
+
+  .capability-table th {
+    background: rgb(0 0 0 / 0.025);
+    color: rgb(23 25 23 / 0.4);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .dark .capability-table th {
+    background: rgb(255 255 255 / 0.025);
+    color: rgb(255 255 255 / 0.4);
+  }
+
+  .capability-table th,
+  .capability-table td {
+    border-bottom: 1px solid rgb(0 0 0 / 0.08);
+    padding: 1rem;
+    vertical-align: top;
+  }
+
+  .dark .capability-table th,
+  .dark .capability-table td {
+    border-color: rgb(255 255 255 / 0.08);
+  }
+
+  .capability-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .select-field {
+    border: 1px solid rgb(0 0 0 / 0.1);
+    background: white;
+    padding: 0.65rem 0.8rem;
+  }
+
+  .dark .select-field {
+    border-color: rgb(255 255 255 / 0.1);
+    background: #171a17;
+  }
+
+  .select-field span {
+    display: block;
+    color: rgb(23 25 23 / 0.4);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .dark .select-field span {
+    color: rgb(255 255 255 / 0.4);
+  }
+
+  .select-field select {
+    width: 100%;
+    margin-top: 0.35rem;
+    background: transparent;
+    color: inherit;
+    font-size: 0.75rem;
+    outline: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-container {
+    padding: 5rem 2.5rem 7rem;
+  }
+}

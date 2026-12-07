@@ -1,0 +1,10 @@
+{
+  "description": "An interactive resume portfolio that showcases a professional’s experience, skills, and projects, helping visitors explore their work and connect with them.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

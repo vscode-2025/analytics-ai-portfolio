@@ -1,0 +1,168 @@
+[
+  {
+    "id": "inventory-risk",
+    "title": "Healthcare Inventory Risk Forecasting",
+    "category": "Predictive Analytics and Healthcare Supply Chain",
+    "filters": ["Machine Learning", "Data Engineering", "Business Intelligence"],
+    "summary": "An inventory forecasting and shortage-risk decision-support application using independently generated synthetic data.",
+    "problem": "Explore how forecasting and risk assessment can support healthcare inventory planning without using operational or patient data.",
+    "architecture": "Implementation architecture has not yet been independently verified because the supplied repository is not publicly readable.",
+    "features": [
+      "Forecasting workflow described by the project brief",
+      "Shortage-risk decision support described by the project brief",
+      "Synthetic-data approach"
+    ],
+    "stack": ["Technology stack pending repository verification"],
+    "dataSource": "Independently generated synthetic data, as documented in the project brief.",
+    "privacy": "Synthetic / non-production; implementation and metadata review pending.",
+    "status": "Privacy review required",
+    "publication": false,
+    "repositoryUrl": null,
+    "auditStatus": "The supplied repository could not be accessed anonymously. Public linking is disabled.",
+    "challenges": [
+      "Verify implementation against the project description",
+      "Audit Git history and generated artifacts before publication"
+    ],
+    "lessons": [
+      "Evidence should be linked only after repository access and privacy checks succeed."
+    ],
+    "future": [
+      "Complete code and metadata audit",
+      "Document verified model and validation methodology"
+    ],
+    "featured": true,
+    "verification": "evidence-pending"
+  },
+  {
+    "id": "queue-mining",
+    "title": "Healthcare Process Queue Mining",
+    "category": "Operations Research and Process Analytics",
+    "filters": ["Operations Research", "Data Engineering", "Business Intelligence"],
+    "summary": "An interactive system for process discovery, conformance checking, queue analysis, and healthcare workflow exploration.",
+    "problem": "Explore operational flow, process variation, and queue behavior while avoiding confidential healthcare records.",
+    "architecture": "Implementation architecture has not yet been independently verified because the supplied repository is not publicly readable.",
+    "features": [
+      "Process discovery described by the project brief",
+      "Conformance checking described by the project brief",
+      "Queue analysis described by the project brief"
+    ],
+    "stack": ["Technology stack pending repository verification"],
+    "dataSource": "Data source and privacy classification require verification.",
+    "privacy": "Publication blocked until data provenance and repository contents are reviewed.",
+    "status": "Privacy review required",
+    "publication": false,
+    "repositoryUrl": null,
+    "auditStatus": "The supplied repository could not be accessed anonymously. Public linking is disabled.",
+    "challenges": [
+      "Confirm data is synthetic or authorized",
+      "Verify process-mining implementation and test coverage"
+    ],
+    "lessons": [
+      "Healthcare workflow projects require explicit data provenance before publication."
+    ],
+    "future": ["Complete repository audit", "Add verified architecture and validation notes"],
+    "featured": false,
+    "verification": "evidence-pending"
+  },
+  {
+    "id": "transit-safety",
+    "title": "Toronto Transit Safety Analytics",
+    "category": "Geospatial Analytics",
+    "filters": ["Geospatial Analytics", "Machine Learning", "Business Intelligence"],
+    "summary": "A geospatial analytics application exploring historical incident patterns around transit infrastructure with interactive maps and temporal analysis.",
+    "problem": "Explore historical reported-incident patterns near transit stops without presenting descriptive indicators as predictions of personal safety.",
+    "architecture": "Streamlit interface → validation and filtering → Haversine/BallTree nearest-stop matching → aggregation and relative scoring → Folium and Altair views.",
+    "features": [
+      "Synthetic demonstration mode",
+      "File upload and schema validation",
+      "Nearest-stop matching",
+      "Temporal and event-day comparisons",
+      "Interactive maps",
+      "Relative intensity and severity indicators"
+    ],
+    "stack": [
+      "Python",
+      "Streamlit",
+      "Pandas",
+      "NumPy",
+      "scikit-learn",
+      "Folium",
+      "Altair",
+      "Pytest"
+    ],
+    "dataSource": "The audited repository contains synthetic demonstration records. Its documentation references authorized public sources for optional local use.",
+    "privacy": "Synthetic demo is non-production. Original datasets are not included in the audited repository.",
+    "status": "Implemented — link withheld",
+    "publication": false,
+    "repositoryUrl": null,
+    "auditStatus": "Code is publicly readable, but commit metadata and repository documentation expose personal identity and education details. The README also contains unresolved merge markers.",
+    "challenges": [
+      "Communicate proximity and score limitations clearly",
+      "Keep event comparisons descriptive rather than causal",
+      "Validate uploaded spatial data"
+    ],
+    "lessons": [
+      "Relative risk indicators need explicit methodological caveats.",
+      "Synthetic demo data improves reproducibility without distributing original records."
+    ],
+    "future": [
+      "Remove identity disclosures and merge markers",
+      "Confirm collaborative publication permissions",
+      "Re-run tests in a clean environment"
+    ],
+    "featured": true,
+    "verification": "verified"
+  },
+  {
+    "id": "delivery-agent",
+    "title": "Food Delivery AI Agent",
+    "category": "Generative AI and Conversational Systems",
+    "filters": ["Generative AI", "Data Engineering", "Software Engineering"],
+    "summary": "A conversational support prototype with retrieval, intent handling, simulated support workflows, guardrails, and an offline deterministic mode.",
+    "problem": "Explore contextual support interactions and workflow orchestration without connecting to a live delivery platform.",
+    "architecture": "Streamlit interface with an offline deterministic conversation path and an optional API-backed path using retrieval, tool selection, guardrails, local state, and evaluation utilities.",
+    "features": [
+      "Offline conversation mode",
+      "Intent and identifier extraction",
+      "Context retention",
+      "Retrieval pipeline",
+      "Tool-oriented support workflows",
+      "Input and output guardrails",
+      "Automated test files"
+    ],
+    "stack": [
+      "Python",
+      "Streamlit",
+      "ChromaDB",
+      "sentence-transformers",
+      "Pydantic",
+      "SQLite",
+      "Requests",
+      "Beautiful Soup"
+    ],
+    "dataSource": "Local sample order records and a curated support knowledge base are present in the audited repository.",
+    "privacy": "Unsafe for direct publication in its current state: sample records include person-like names, emails, addresses, payment fragments, and team identity disclosures.",
+    "status": "Implemented — publication blocked",
+    "publication": false,
+    "repositoryUrl": null,
+    "auditStatus": "Public code was inspected. Repository contents and commit metadata disclose identities, and sample records require sanitization before linking.",
+    "challenges": [
+      "Separate offline and API-backed capability claims",
+      "Constrain simulated actions",
+      "Prevent cross-account data access",
+      "Remove identity-bearing sample records"
+    ],
+    "lessons": [
+      "A deterministic offline mode improves reproducibility.",
+      "Demo datasets still require privacy review even when described as synthetic."
+    ],
+    "future": [
+      "Replace all person-like sample records",
+      "Remove identity and course metadata",
+      "Verify content licensing and publication permission",
+      "Run security and UI tests after sanitization"
+    ],
+    "featured": true,
+    "verification": "verified"
+  }
+]

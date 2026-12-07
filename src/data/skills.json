@@ -1,0 +1,157 @@
+[
+  {
+    "group": "Programming and Query Languages",
+    "capabilities": [
+      {
+        "name": "Python",
+        "status": "Implemented",
+        "projects": ["transit-safety", "delivery-agent"],
+        "evidence": "Audited source contains Python analytics, application, retrieval, workflow, and test modules."
+      },
+      {
+        "name": "SQL",
+        "status": "Evidence pending",
+        "projects": [],
+        "evidence": "Included in the career narrative; no approved public artifact was available in this audit."
+      },
+      {
+        "name": "SAS",
+        "status": "Evidence pending",
+        "projects": [],
+        "evidence": "Included in the career narrative; no approved public artifact was available in this audit."
+      }
+    ]
+  },
+  {
+    "group": "Data Engineering",
+    "capabilities": [
+      {
+        "name": "Data validation and transformation",
+        "status": "Implemented",
+        "projects": ["transit-safety"],
+        "evidence": "Audited modules validate coordinates, identifiers, file formats, and analytical inputs."
+      },
+      {
+        "name": "ETL workflows",
+        "status": "Evidence pending",
+        "projects": ["inventory-risk", "queue-mining"],
+        "evidence": "Repository implementation is not publicly auditable yet."
+      },
+      {
+        "name": "Local persistence",
+        "status": "Implemented",
+        "projects": ["delivery-agent"],
+        "evidence": "Audited source includes SQLite-backed conversation, order, ticket, and user modules."
+      }
+    ]
+  },
+  {
+    "group": "Machine Learning and Statistics",
+    "capabilities": [
+      {
+        "name": "Geospatial nearest-neighbour analysis",
+        "status": "Implemented",
+        "projects": ["transit-safety"],
+        "evidence": "BallTree and Haversine implementations are present with automated test files."
+      },
+      {
+        "name": "Relative scoring and temporal analysis",
+        "status": "Implemented",
+        "projects": ["transit-safety"],
+        "evidence": "Audited modules implement relative intensity/severity scores and time-based aggregation."
+      },
+      {
+        "name": "Forecasting and explainability",
+        "status": "Evidence pending",
+        "projects": ["inventory-risk"],
+        "evidence": "Described in the project brief; repository access is required for verification."
+      }
+    ]
+  },
+  {
+    "group": "Generative AI",
+    "capabilities": [
+      {
+        "name": "Retrieval-augmented generation",
+        "status": "Implemented",
+        "projects": ["delivery-agent"],
+        "evidence": "Audited source contains chunking, ChromaDB retrieval, remote embedding integration, and source handling."
+      },
+      {
+        "name": "Tool-oriented conversational workflows",
+        "status": "Implemented",
+        "projects": ["delivery-agent"],
+        "evidence": "Audited source includes tool definitions, parameter collection, execution paths, and guardrails."
+      },
+      {
+        "name": "AI agents for decision support",
+        "status": "Exploring",
+        "projects": ["delivery-agent"],
+        "evidence": "Prototype architecture is present; production reliability and public-safe data are not established."
+      }
+    ]
+  },
+  {
+    "group": "Operations Research",
+    "capabilities": [
+      {
+        "name": "Process and queue analytics",
+        "status": "Evidence pending",
+        "projects": ["queue-mining"],
+        "evidence": "Described in the project brief; repository implementation is not publicly auditable."
+      },
+      {
+        "name": "Scenario analysis",
+        "status": "Evidence pending",
+        "projects": ["inventory-risk"],
+        "evidence": "Described in the project brief; implementation details require verification."
+      }
+    ]
+  },
+  {
+    "group": "Business Intelligence",
+    "capabilities": [
+      {
+        "name": "Interactive analytical interfaces",
+        "status": "Implemented",
+        "projects": ["transit-safety", "delivery-agent"],
+        "evidence": "Audited repositories include Streamlit interfaces with filters, views, and workflow state."
+      },
+      {
+        "name": "Analytical visualization",
+        "status": "Implemented",
+        "projects": ["transit-safety"],
+        "evidence": "Folium maps and Altair charts are implemented in audited source."
+      },
+      {
+        "name": "Automated reporting",
+        "status": "Evidence pending",
+        "projects": [],
+        "evidence": "Included in the career narrative; no approved public artifact was available in this audit."
+      }
+    ]
+  },
+  {
+    "group": "Software Engineering and Deployment",
+    "capabilities": [
+      {
+        "name": "Automated testing",
+        "status": "Implemented",
+        "projects": ["transit-safety", "delivery-agent"],
+        "evidence": "Both audited repositories contain analytical, security, offline workflow, and interface test files; results were not rerun during this portfolio audit."
+      },
+      {
+        "name": "Privacy-aware publication",
+        "status": "Exploring",
+        "projects": ["transit-safety", "delivery-agent"],
+        "evidence": "This portfolio applies publication flags and withholds links that failed privacy review."
+      },
+      {
+        "name": "Application deployment",
+        "status": "Exploring",
+        "projects": [],
+        "evidence": "No approved deployment evidence was available in this audit."
+      }
+    ]
+  }
+]

@@ -4,6 +4,114 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --palette-clay: #c4af9e;
+    --palette-gray: #b2aead;
+    --palette-stone: #c6c1be;
+    --palette-blush: #ccb5ab;
+    --palette-rose: #c6aeaa;
+    --page-bg: #f8f6f4;
+    --surface: #fffdfb;
+    --surface-muted: #eeeae7;
+    --foreground: #302a27;
+    --accent: #766052;
+    --accent-strong: #665145;
+    --accent-soft: #e9e0db;
+    --accent-light: #ccb5ab;
+    --button-bg: #766052;
+    --button-hover: #665145;
+    --button-fg: #fffdfb;
+    --badge-good-bg: #e9e2dd;
+    --badge-good-fg: #53433b;
+    --badge-pending-bg: #f0e4df;
+    --badge-pending-fg: #634941;
+    --badge-neutral-bg: #e7e4e2;
+    --badge-neutral-fg: #554f4c;
+    --notice-bg: #f3eae6;
+    --notice-border: #ccb5ab;
+    --notice-fg: #594540;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --page-bg: #252220;
+    --surface: #302c2a;
+    --surface-muted: #373230;
+    --foreground: #f3eeeb;
+    --accent: #ccb5ab;
+    --accent-strong: #d7c3bb;
+    --accent-soft: #473b37;
+    --accent-light: #d7c3bb;
+    --button-bg: #c4af9e;
+    --button-hover: #d1beaf;
+    --button-fg: #302a27;
+    --badge-good-bg: #49413d;
+    --badge-good-fg: #e0d3cb;
+    --badge-pending-bg: #51403c;
+    --badge-pending-fg: #e4cec5;
+    --badge-neutral-bg: #45413f;
+    --badge-neutral-fg: #ddd7d3;
+    --notice-bg: #433733;
+    --notice-border: #8e756a;
+    --notice-fg: #e8d8d1;
+  }
+
+  .site-shell {
+    min-height: 100vh;
+    background: var(--page-bg);
+    color: var(--foreground);
+  }
+
+  .site-header {
+    border-color: color-mix(in srgb, var(--palette-gray) 58%, transparent);
+    background: color-mix(in srgb, var(--page-bg) 92%, transparent);
+  }
+
+  .dark .site-header {
+    border-color: color-mix(in srgb, var(--palette-gray) 34%, transparent);
+  }
+
+  .brand-mark {
+    background: var(--palette-clay);
+    color: var(--foreground);
+  }
+
+  .nav-active {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .dark .nav-active {
+    color: var(--accent-light);
+  }
+
+  .surface-card {
+    border-color: color-mix(in srgb, var(--palette-stone) 72%, transparent);
+    background: var(--surface);
+  }
+
+  .dark .surface-card {
+    border-color: color-mix(in srgb, var(--palette-stone) 34%, transparent);
+  }
+
+  .privacy-note {
+    border-color: var(--notice-border);
+    background: var(--notice-bg);
+    color: var(--notice-fg);
+  }
+
+  .audit-note {
+    border-color: var(--palette-blush);
+  }
+
+  .next-milestone {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+}
+
+@layer base {
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -24,13 +132,13 @@
   a:focus-visible,
   input:focus-visible,
   select:focus-visible {
-    outline: 2px solid #1b4d3e;
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: #b9d4ca;
-    color: #12271f;
+    background: var(--palette-blush);
+    color: var(--foreground);
   }
 }
 
@@ -52,11 +160,7 @@
   }
 
   .eyebrow {
-    color: #1b4d3e;
-  }
-
-  .dark .eyebrow {
-    color: #9cc9b9;
+    color: var(--accent-strong);
   }
 
   .data-label {
@@ -64,7 +168,7 @@
   }
 
   .dark .data-label {
-    color: rgb(255 255 255 / 0.42);
+    color: rgb(243 238 235 / 0.56);
   }
 
   .primary-button,
@@ -73,7 +177,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border: 1px solid #1b4d3e;
+    border: 1px solid var(--button-bg);
     border-radius: 0.25rem;
     padding: 0.72rem 1rem;
     font-size: 0.75rem;
@@ -85,12 +189,14 @@
   }
 
   .primary-button {
-    background: #1b4d3e;
-    color: white;
+    border-color: var(--button-bg);
+    background: var(--button-bg);
+    color: var(--button-fg);
   }
 
   .primary-button:hover {
-    background: #143d31;
+    border-color: var(--button-hover);
+    background: var(--button-hover);
     transform: translateY(-1px);
   }
 
@@ -134,13 +240,13 @@
   }
 
   .status-verified {
-    background: #2e765f;
-    box-shadow: 0 0 0 4px rgb(46 118 95 / 0.12);
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
   }
 
   .status-pending {
-    background: #b2843d;
-    box-shadow: 0 0 0 4px rgb(178 132 61 / 0.12);
+    background: var(--palette-rose);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--palette-rose) 35%, transparent);
   }
 
   .timeline-row {
@@ -184,14 +290,14 @@
     place-items: center;
     border: 1px solid rgb(0 0 0 / 0.12);
     border-radius: 999px;
-    background: #f6f6f3;
+    background: var(--page-bg);
     font-family: "IBM Plex Mono", monospace;
     font-size: 0.58rem;
   }
 
   .dark .timeline-marker span {
     border-color: rgb(255 255 255 / 0.14);
-    background: #101210;
+    background: var(--page-bg);
   }
 
   .empty-copy {
@@ -222,9 +328,9 @@
 
   .filter-button:hover,
   .filter-active {
-    border-color: #1b4d3e;
-    background: #1b4d3e;
-    color: white;
+    border-color: var(--button-bg);
+    background: var(--button-bg);
+    color: var(--button-fg);
   }
 
   .search-field {
@@ -262,36 +368,36 @@
 
   .verification-ok,
   .status-implemented {
-    background: #e4f0eb;
-    color: #1b5b46;
+    background: var(--badge-good-bg);
+    color: var(--badge-good-fg);
   }
 
   .verification-pending,
   .status-evidence-pending {
-    background: #f4edda;
-    color: #74531f;
+    background: var(--badge-pending-bg);
+    color: var(--badge-pending-fg);
   }
 
   .status-exploring {
-    background: #e8ebf0;
-    color: #4d5665;
+    background: var(--badge-neutral-bg);
+    color: var(--badge-neutral-fg);
   }
 
   .dark .verification-ok,
   .dark .status-implemented {
-    background: #173126;
-    color: #9cc9b9;
+    background: var(--badge-good-bg);
+    color: var(--badge-good-fg);
   }
 
   .dark .verification-pending,
   .dark .status-evidence-pending {
-    background: #2a2315;
-    color: #d8b77c;
+    background: var(--badge-pending-bg);
+    color: var(--badge-pending-fg);
   }
 
   .dark .status-exploring {
-    background: #272b32;
-    color: #b9c0cc;
+    background: var(--badge-neutral-bg);
+    color: var(--badge-neutral-fg);
   }
 
   .empty-state {
@@ -354,7 +460,7 @@
 
   .dark .select-field {
     border-color: rgb(255 255 255 / 0.1);
-    background: #171a17;
+    background: var(--surface);
   }
 
   .select-field span {

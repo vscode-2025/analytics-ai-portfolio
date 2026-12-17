@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import projectsData from "../data/projects.json";
 import { Icon } from "../components/Icon";
 import { PageHeader } from "../components/PageHeader";
+import { translate, type Language } from "../i18n";
 import type { Project } from "../types";
 
 const projects = projectsData as Project[];
@@ -15,7 +16,7 @@ const filters = [
   "Geospatial Analytics",
 ];
 
-export function ProjectsView() {
+export function ProjectsView({ language }: { language: Language }) {
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -27,12 +28,21 @@ export function ProjectsView() {
         return (
           matchesFilter &&
           (!query ||
-            `${project.title} ${project.category} ${project.summary} ${project.stack.join(" ")}`
+            [
+              project.title,
+              project.category,
+              project.summary,
+              ...project.stack,
+              translate(project.title, language),
+              translate(project.category, language),
+              translate(project.summary, language),
+            ]
+              .join(" ")
               .toLowerCase()
               .includes(query))
         );
       }),
-    [filter, search],
+    [filter, search, language],
   );
 
   return (
@@ -41,6 +51,7 @@ export function ProjectsView() {
         index="03"
         title="Project Portfolio"
         description="A centralized registry generated from structured project data. Publication controls prevent unreviewed repositories from being presented as publicly approved evidence."
+        language={language}
       />
       <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex gap-2 overflow-x-auto pb-2">
@@ -50,7 +61,7 @@ export function ProjectsView() {
               onClick={() => setFilter(item)}
               className={`filter-button ${filter === item ? "filter-active" : ""}`}
             >
-              {item}
+              {translate(item, language)}
             </button>
           ))}
         </div>
@@ -59,37 +70,39 @@ export function ProjectsView() {
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search registry"
+            placeholder={translate("Search registry", language)}
           />
         </label>
       </div>
       <p className="mt-5 text-xs text-black/40 dark:text-white/40">
-        Showing {filtered.length} of {projects.length} projects
+        {translate(`Showing ${filtered.length} of ${projects.length} projects`, language)}
       </p>
       <div className="mt-5 space-y-4">
         {filtered.map((project) => {
           const open = expanded === project.id;
           return (
-            <article
-              key={project.id}
-              className="border border-black/10 bg-white dark:border-white/10 dark:bg-[#171a17]"
-            >
+            <article key={project.id} className="surface-card border">
               <button
                 onClick={() => setExpanded(open ? null : project.id)}
                 className="grid w-full gap-5 p-5 text-left sm:p-7 lg:grid-cols-[1fr_1.25fr_auto] lg:items-center"
               >
                 <div>
-                  <p className="eyebrow">{project.category}</p>
-                  <h2 className="mt-2 text-xl font-semibold tracking-[-0.02em]">{project.title}</h2>
+                  <p className="eyebrow">{translate(project.category, language)}</p>
+                  <h2 className="mt-2 text-xl font-semibold tracking-[-0.02em]">
+                    {translate(project.title, language)}
+                  </h2>
                 </div>
                 <p className="text-sm leading-6 text-black/55 dark:text-white/55">
-                  {project.summary}
+                  {translate(project.summary, language)}
                 </p>
                 <div className="flex items-center justify-between gap-4 lg:justify-end">
                   <span
                     className={`verification-label ${project.verification === "verified" ? "verification-ok" : "verification-pending"}`}
                   >
-                    {project.verification === "verified" ? "Code reviewed" : "Evidence pending"}
+                    {translate(
+                      project.verification === "verified" ? "Code reviewed" : "Evidence pending",
+                      language,
+                    )}
                   </span>
                   <span className={`transition ${open ? "rotate-180" : ""}`}>
                     <Icon name="chevron" size={17} />
@@ -102,19 +115,40 @@ export function ProjectsView() {
                 <div className="overflow-hidden">
                   <div className="border-t border-black/10 p-5 sm:p-7 dark:border-white/10">
                     <div className="grid gap-8 lg:grid-cols-3">
-                      <ProjectDetail title="Problem statement" copy={project.problem} />
-                      <ProjectDetail title="Solution architecture" copy={project.architecture} />
+                      <ProjectDetail
+                        title="Problem statement"
+                        copy={project.problem}
+                        language={language}
+                      />
+                      <ProjectDetail
+                        title="Solution architecture"
+                        copy={project.architecture}
+                        language={language}
+                      />
                       <ProjectDetail
                         title="Data & privacy"
-                        copy={`${project.dataSource} ${project.privacy}`}
+                        copy={`${translate(project.dataSource, language)} ${translate(project.privacy, language)}`}
+                        language={language}
                       />
-                      <ListDetail title="Implemented features" items={project.features} />
-                      <ListDetail title="Technical challenges" items={project.challenges} />
-                      <ListDetail title="Lessons learned" items={project.lessons} />
+                      <ListDetail
+                        title="Implemented features"
+                        items={project.features}
+                        language={language}
+                      />
+                      <ListDetail
+                        title="Technical challenges"
+                        items={project.challenges}
+                        language={language}
+                      />
+                      <ListDetail
+                        title="Lessons learned"
+                        items={project.lessons}
+                        language={language}
+                      />
                     </div>
                     <div className="mt-8 grid gap-6 border-t border-black/[0.07] pt-6 md:grid-cols-[1fr_1fr_auto] dark:border-white/[0.07]">
                       <div>
-                        <p className="data-label">Technical stack</p>
+                        <p className="data-label">{translate("Technical stack", language)}</p>
                         <div className="mt-3 flex flex-wrap gap-1.5">
                           {project.stack.map((item) => (
                             <span className="tag" key={item}>
@@ -123,9 +157,13 @@ export function ProjectsView() {
                           ))}
                         </div>
                       </div>
-                      <ListDetail title="Future improvements" items={project.future} />
+                      <ListDetail
+                        title="Future improvements"
+                        items={project.future}
+                        language={language}
+                      />
                       <div className="md:text-right">
-                        <p className="data-label">Publication</p>
+                        <p className="data-label">{translate("Publication", language)}</p>
                         {project.publication && project.repositoryUrl ? (
                           <a
                             href={project.repositoryUrl}
@@ -133,17 +171,19 @@ export function ProjectsView() {
                             rel="noreferrer"
                             className="primary-button mt-3"
                           >
-                            Open repository <Icon name="external" size={14} />
+                            {translate("Open repository", language)}{" "}
+                            <Icon name="external" size={14} />
                           </a>
                         ) : (
-                          <span className="mt-3 inline-flex items-center gap-2 border border-[#c8b17a]/60 bg-[#f4edda] px-3 py-2 text-xs text-[#604b1c] dark:border-[#8a6d2e]/60 dark:bg-[#211d13] dark:text-[#d8c596]">
-                            <Icon name="lock" size={13} /> Link withheld
+                          <span className="privacy-note mt-3 inline-flex items-center gap-2 border px-3 py-2 text-xs">
+                            <Icon name="lock" size={13} /> {translate("Link withheld", language)}
                           </span>
                         )}
                       </div>
                     </div>
-                    <p className="mt-6 border-l-2 border-[#c8b17a] pl-3 text-xs leading-5 text-black/45 dark:text-white/45">
-                      <strong>Audit note:</strong> {project.auditStatus}
+                    <p className="audit-note mt-6 border-l-2 pl-3 text-xs leading-5 text-black/45 dark:text-white/45">
+                      <strong>{translate("Audit note:", language)}</strong>{" "}
+                      {translate(project.auditStatus, language)}
                     </p>
                   </div>
                 </div>
@@ -152,31 +192,51 @@ export function ProjectsView() {
           );
         })}
         {!filtered.length && (
-          <div className="empty-state">No projects match the selected filters.</div>
+          <div className="empty-state">
+            {translate("No projects match the selected filters.", language)}
+          </div>
         )}
       </div>
     </section>
   );
 }
 
-function ProjectDetail({ title, copy }: { title: string; copy: string }) {
+function ProjectDetail({
+  title,
+  copy,
+  language,
+}: {
+  title: string;
+  copy: string;
+  language: Language;
+}) {
   return (
     <div>
-      <p className="data-label">{title}</p>
-      <p className="mt-3 text-sm leading-6 text-black/57 dark:text-white/57">{copy}</p>
+      <p className="data-label">{translate(title, language)}</p>
+      <p className="mt-3 text-sm leading-6 text-black/57 dark:text-white/57">
+        {translate(copy, language)}
+      </p>
     </div>
   );
 }
 
-function ListDetail({ title, items }: { title: string; items: string[] }) {
+function ListDetail({
+  title,
+  items,
+  language,
+}: {
+  title: string;
+  items: string[];
+  language: Language;
+}) {
   return (
     <div>
-      <p className="data-label">{title}</p>
+      <p className="data-label">{translate(title, language)}</p>
       <ul className="mt-3 space-y-2">
         {items.map((item) => (
           <li key={item} className="flex gap-2 text-sm leading-5 text-black/57 dark:text-white/57">
             <span className="mt-2 size-1 shrink-0 rounded-full bg-current opacity-50" />
-            {item}
+            {translate(item, language)}
           </li>
         ))}
       </ul>

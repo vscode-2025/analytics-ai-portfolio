@@ -5,6 +5,8 @@ Anonymous, evidence-based engineering portfolio built with React, TypeScript, Vi
 ## Content architecture
 
 - `src/config/portfolio.json` — public identity, hero copy, domains, and privacy notice
+- `src/i18n.ts` — English-to-Simplified-Chinese interface and portfolio copy
+- `src/index.css` — shared warm-neutral palette, light/dark theme tokens, and component styles
 - `src/data/projects.json` — project registry and publication controls
 - `src/data/timeline.json` — professional development phases
 - `src/data/skills.json` — evidence-based capability matrix
@@ -28,6 +30,20 @@ Repository links must remain disabled until code, data, documentation, assets, c
 pnpm format
 pnpm build
 ```
+
+## Language and deployment handoff
+
+- The header language button switches between English and Simplified Chinese. The selected language is saved in browser storage.
+- New English interface or portfolio copy should be added to `src/i18n.ts` with a Chinese translation.
+- This is a static Vite site. Build with `pnpm install --frozen-lockfile` and `pnpm build`, then deploy the generated `dist/` directory to a static hosting provider.
+- No hosting provider, custom domain, or deployment credentials are configured in this repository.
+- Do not publish a deployment or grant an operator access to the source repository until the privacy review below is complete. A sanitized deployment copy can be handed to an operations provider without exposing the original repository history or sample data.
+
+## Visual references
+
+- Color palette: [Coolors](https://coolors.co/c4af9e-b2aead-c6c1be-ccb5ab-c6aeaa)
+- Icon style reference: [Dribbble cute icons](https://dribbble.com/tags/cute-icons)
+- The flower and sparkle marks in the interface are original inline SVGs, not copied Dribbble assets.
 
 ## Privacy review checklist
 

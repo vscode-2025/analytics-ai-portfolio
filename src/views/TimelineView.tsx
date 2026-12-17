@@ -3,14 +3,16 @@ import phasesData from "../data/timeline.json";
 import projectsData from "../data/projects.json";
 import { Icon } from "../components/Icon";
 import { PageHeader } from "../components/PageHeader";
+import { translate, type Language } from "../i18n";
 import type { Project, TimelinePhase } from "../types";
 
 const phases = phasesData as TimelinePhase[];
 const projects = projectsData as Project[];
 
-export function TimelineView() {
+export function TimelineView({ language }: { language: Language }) {
   const [open, setOpen] = useState<string>("phase-06");
-  const projectName = (id: string) => projects.find((project) => project.id === id)?.title ?? id;
+  const projectName = (id: string) =>
+    translate(projects.find((project) => project.id === id)?.title ?? id, language);
 
   return (
     <section className="page-container">
@@ -18,6 +20,7 @@ export function TimelineView() {
         index="02"
         title="Career Timeline"
         description="A capability-focused progression with no inferred employers, institutions, or dates. Expand each phase to review methods, outputs, and available evidence."
+        language={language}
       />
       <div className="mt-10">
         {phases.map((phase, index) => {
@@ -34,14 +37,14 @@ export function TimelineView() {
                 >
                   <div className="flex-1">
                     <p className="eyebrow">
-                      {phase.phase}
+                      {translate(phase.phase, language)}
                       {phase.dateRange ? ` · ${phase.dateRange}` : ""}
                     </p>
                     <h2 className="mt-2 text-xl font-semibold tracking-[-0.02em] sm:text-2xl">
-                      {phase.title}
+                      {translate(phase.title, language)}
                     </h2>
                     <p className="mt-3 max-w-3xl text-sm leading-6 text-black/55 dark:text-white/55">
-                      {phase.summary}
+                      {translate(phase.summary, language)}
                     </p>
                   </div>
                   <span className={`mt-2 transition ${isOpen ? "rotate-180" : ""}`}>
@@ -53,14 +56,28 @@ export function TimelineView() {
                 >
                   <div className="overflow-hidden">
                     <div className="grid gap-7 border-t border-black/[0.07] pt-6 md:grid-cols-2 dark:border-white/[0.07]">
-                      <Detail title="Problems addressed" items={phase.problems} />
-                      <Detail title="Methods developed" items={phase.methods} />
-                      <Detail title="Deliverables and outcomes" items={phase.deliverables} />
-                      <Detail title="Relevant technologies" items={phase.technologies} />
+                      <Detail
+                        title="Problems addressed"
+                        items={phase.problems}
+                        language={language}
+                      />
+                      <Detail title="Methods developed" items={phase.methods} language={language} />
+                      <Detail
+                        title="Deliverables and outcomes"
+                        items={phase.deliverables}
+                        language={language}
+                      />
+                      <Detail
+                        title="Relevant technologies"
+                        items={phase.technologies}
+                        language={language}
+                      />
                     </div>
                     <div className="mt-7 grid gap-6 md:grid-cols-2">
                       <div>
-                        <p className="data-label">Related portfolio projects</p>
+                        <p className="data-label">
+                          {translate("Related portfolio projects", language)}
+                        </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {phase.relatedProjects.length ? (
                             phase.relatedProjects.map((id) => (
@@ -69,12 +86,14 @@ export function TimelineView() {
                               </span>
                             ))
                           ) : (
-                            <span className="empty-copy">No mapped project evidence</span>
+                            <span className="empty-copy">
+                              {translate("No mapped project evidence", language)}
+                            </span>
                           )}
                         </div>
                       </div>
                       <div>
-                        <p className="data-label">Evidence</p>
+                        <p className="data-label">{translate("Evidence", language)}</p>
                         <div className="mt-3">
                           {phase.evidence.length ? (
                             phase.evidence.map((item) => (
@@ -82,11 +101,13 @@ export function TimelineView() {
                                 key={item}
                                 className="text-xs leading-5 text-black/50 dark:text-white/50"
                               >
-                                {item}
+                                {translate(item, language)}
                               </p>
                             ))
                           ) : (
-                            <span className="empty-copy">Evidence link pending approval</span>
+                            <span className="empty-copy">
+                              {translate("Evidence link pending approval", language)}
+                            </span>
                           )}
                         </div>
                       </div>
@@ -102,15 +123,23 @@ export function TimelineView() {
   );
 }
 
-function Detail({ title, items }: { title: string; items: string[] }) {
+function Detail({
+  title,
+  items,
+  language,
+}: {
+  title: string;
+  items: string[];
+  language: Language;
+}) {
   return (
     <div>
-      <p className="data-label">{title}</p>
+      <p className="data-label">{translate(title, language)}</p>
       <ul className="mt-3 space-y-2">
         {items.map((item) => (
           <li key={item} className="flex gap-2 text-sm leading-5 text-black/60 dark:text-white/60">
-            <span className="mt-2 size-1 shrink-0 rounded-full bg-[#1b4d3e] dark:bg-[#9cc9b9]" />
-            {item}
+            <span className="mt-2 size-1 shrink-0 rounded-full bg-[var(--accent-strong)] dark:bg-[var(--accent-light)]" />
+            {translate(item, language)}
           </li>
         ))}
       </ul>

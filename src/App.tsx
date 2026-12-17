@@ -5,6 +5,7 @@ import { DevelopmentLogView } from "./views/DevelopmentLogView";
 import { OverviewView } from "./views/OverviewView";
 import { ProjectsView } from "./views/ProjectsView";
 import { TimelineView } from "./views/TimelineView";
+import type { Language } from "./i18n";
 import type { PageId } from "./types";
 
 const pageIds: PageId[] = ["overview", "timeline", "projects", "capabilities", "development"];
@@ -19,11 +20,19 @@ function initialPage(): PageId {
 export default function App() {
   const [page, setPage] = useState<PageId>(initialPage);
   const [dark, setDark] = useState(() => window.localStorage.getItem("portfolio-theme") === "dark");
+  const [language, setLanguage] = useState<Language>(() =>
+    window.localStorage.getItem("portfolio-language") === "zh" ? "zh" : "en",
+  );
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
     window.localStorage.setItem("portfolio-theme", dark ? "dark" : "light");
   }, [dark]);
+
+  useEffect(() => {
+    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+    window.localStorage.setItem("portfolio-language", language);
+  }, [language]);
 
   const navigate = (nextPage: PageId) => {
     setPage(nextPage);
@@ -33,12 +42,19 @@ export default function App() {
   };
 
   return (
-    <AppShell page={page} dark={dark} onNavigate={navigate} onThemeToggle={() => setDark(!dark)}>
-      {page === "overview" && <OverviewView onNavigate={navigate} />}
-      {page === "timeline" && <TimelineView />}
-      {page === "projects" && <ProjectsView />}
-      {page === "capabilities" && <CapabilitiesView onNavigate={navigate} />}
-      {page === "development" && <DevelopmentLogView />}
+    <AppShell
+      page={page}
+      dark={dark}
+      language={language}
+      onNavigate={navigate}
+      onThemeToggle={() => setDark(!dark)}
+      onLanguageToggle={() => setLanguage(language === "en" ? "zh" : "en")}
+    >
+      {page === "overview" && <OverviewView language={language} onNavigate={navigate} />}
+      {page === "timeline" && <TimelineView language={language} />}
+      {page === "projects" && <ProjectsView language={language} />}
+      {page === "capabilities" && <CapabilitiesView language={language} onNavigate={navigate} />}
+      {page === "development" && <DevelopmentLogView language={language} />}
     </AppShell>
   );
 }
